@@ -505,6 +505,29 @@ namespace Pvz.Runtime
 
         private bool IsStillQueued(QueuedCustomer queued) => Shift.QueuedVisits.Contains(queued.Visit);
 
+        /// <summary>Secret mode: remove a hit visitor without blocking the queue or the counter.</summary>
+        public bool ShootCustomer(Customer customer, Vector3 hitPoint)
+        {
+            if (Shift == null || IsShiftOver || customer == null || customer.IsDead) return false;
+            var index = _line.FindIndex(q => q.Customer == customer);
+            if (index < 0) return false;
+            var victim = _line[index];
+            Shift.RemoveVisitor(victim.Visit);
+            _line.RemoveAt(index);
+            customer.Die(hitPoint);
+            if (victim.ReturnBox != null && !victim.ReturnBox.IsReturn) Destroy(victim.ReturnBox.gameObject);
+            if (CurrentCustomer == customer)
+            {
+                CurrentCustomer = null;
+                CurrentReturnBox = null;
+                _presenter.Customer = null;
+            }
+            for (var i = 0; i < _line.Count; i++)
+                if (_line[i].Customer != null)
+                    _line[i].Customer.GoTo(SlotPosition(i), customerServicePoint.rotation, settings.CustomerWalkSpeed);
+            return true;
+        }
+
         /// <summary>The shift time ran out: everybody still waiting in line goes home (Core already dropped their visits).</summary>
         private void OnTimeUp(IReadOnlyList<Visit> sentAway)
         {

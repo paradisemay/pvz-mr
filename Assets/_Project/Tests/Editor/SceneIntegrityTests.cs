@@ -32,6 +32,7 @@ namespace Pvz.Editor.Tests
         [TestCase(typeof(CounterSkin))]
         [TestCase(typeof(CareerKeeper))]
         [TestCase(typeof(HandScanner))]
+        [TestCase(typeof(SecretPistol))]
         [TestCase(typeof(CounterBoard))]
         [TestCase(typeof(ShiftSummaryPanel))]
         [TestCase(typeof(MrSessionSetup))]
@@ -118,6 +119,16 @@ namespace Pvz.Editor.Tests
                     Assert.AreEqual(expected.x / 0.34f, visual.localScale.x, 0.001f, id);
                     Assert.AreEqual(expected.y / 0.26f, visual.localScale.y, 0.001f, id);
                     Assert.AreEqual(expected.z / 0.34f, visual.localScale.z, 0.001f, id);
+                    var logo = visual.GetComponentsInChildren<MeshRenderer>().First(r => r.name == "ITMO_Front");
+                    Assert.LessOrEqual(logo.bounds.size.x, 0.22f, $"{id} logo must not stretch horizontally");
+                    Assert.LessOrEqual(logo.bounds.size.y, 0.08f, $"{id} logo must not stretch vertically");
+                    Assert.AreEqual(-expected.z / 2f - 0.0065f, box.transform.InverseTransformPoint(logo.bounds.center).z, 0.01f, id);
+                    Assert.AreEqual(-1f, logo.sharedMaterial.GetTextureScale("_BaseMap").x, $"{id} front logo must read forwards");
+                    var topLogo = visual.GetComponentsInChildren<MeshRenderer>().First(r => r.name == "ITMO_Top");
+                    Assert.AreEqual(-1f, topLogo.sharedMaterial.GetTextureScale("_BaseMap").x, $"{id} top logo must read forwards");
+                    Assert.AreEqual(-1f, topLogo.sharedMaterial.GetTextureScale("_BaseMap").y, $"{id} top logo must not be upside down");
+                    var flaps = visual.GetComponentsInChildren<MeshRenderer>().Where(r => r.name.Contains("Flap"));
+                    Assert.Greater(topLogo.bounds.min.y, flaps.Max(r => r.bounds.max.y), $"{id} top logo must be above the flaps");
                     Assert.AreEqual(expected.y / 2f + 0.021f, box.transform.Find("QR_Top").localPosition.y, 0.001f, id);
                     Assert.AreEqual(-expected.z / 2f - 0.011f, box.transform.Find("QR_Front").localPosition.z, 0.001f, id);
                     foreach (var side in new[] { "Top", "Front", "Back", "Left", "Right" })
@@ -139,6 +150,11 @@ namespace Pvz.Editor.Tests
                 var face = bag.transform.Find(side);
                 Assert.IsNotNull(face, side);
                 Assert.AreSame(print, face.GetComponent<MeshRenderer>().sharedMaterial.GetTexture("_BaseMap"), side);
+                Assert.AreEqual(0f, face.GetComponent<MeshRenderer>().sharedMaterial.GetFloat("_Cull"), side);
+                Assert.AreEqual(-1f, face.GetComponent<MeshRenderer>().sharedMaterial.GetTextureScale("_BaseMap").x, side);
+                var outward = side == "PrintFront" ? Vector3.forward : Vector3.back;
+                var normal = face.TransformDirection(face.GetComponent<MeshFilter>().sharedMesh.normals[0]);
+                Assert.Greater(Vector3.Dot(normal, outward), 0.9f, $"{side} print faces out, not into the bag");
             }
             Assert.IsNull(bag.transform.Find("Logo"));
         }
@@ -181,9 +197,11 @@ namespace Pvz.Editor.Tests
             var eye = face.GetComponentsInChildren<MeshRenderer>(true).First(r => r.name == "Eyes_0_White");
             var eyeCenter = eye.transform.TransformPoint(eye.GetComponent<MeshFilter>().sharedMesh.bounds.center);
             Assert.Greater(customer.transform.InverseTransformPoint(eyeCenter).z, 0.08f, "eyes belong on the front of the head");
-            Assert.Less(hat.localPosition.y - head.localPosition.y, 0.05f, "hat brim must touch the head");
+            Assert.AreEqual(0.10f, hat.localPosition.y - head.localPosition.y, 0.02f, "hat brim rests above the eyes and touches the head");
             var buckle = hat.GetComponentsInChildren<MeshRenderer>().First(r => r.name.Contains("Buckle"));
             Assert.Greater(customer.transform.InverseTransformPoint(buckle.bounds.center).z, 0.08f, "hat buckle faces forward");
+            var brim = hat.GetComponentsInChildren<MeshRenderer>().First(r => r.name.Contains("Brim"));
+            Assert.Greater(brim.bounds.min.y, eye.bounds.max.y + 0.02f, "hat brim must not cover the eyes");
         }
 
         [Test]

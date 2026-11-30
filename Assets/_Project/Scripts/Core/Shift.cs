@@ -559,6 +559,24 @@ namespace Pvz.Core
             if (entry != null && entry.State == VisitState.Waiting) Book.Leave(new[] { visit });
         }
 
+        /// <summary>Removes a visitor struck in the secret mode and frees the counter or queue slot.</summary>
+        public bool RemoveVisitor(Visit visit)
+        {
+            if (visit == null || Book.Find(visit)?.IsOpen != true) return false;
+            if (!IsAtCounter(visit))
+            {
+                LeaveQueue(visit);
+                return true;
+            }
+            if (visit.Kind == VisitKind.Pickup) Desk.Abandon();
+            else
+            {
+                Desk.AbandonReturn();
+                Book.Abandon(visit);
+            }
+            return true;
+        }
+
         /// <summary>Same as <see cref="LeaveQueue(Visit)"/> for a pickup customer.</summary>
         public void LeaveQueue(Order order)
         {

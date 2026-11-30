@@ -19,7 +19,7 @@ namespace Pvz.Runtime
         [SerializeField] private float lostBelowY = -1f;
 
         private static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
-        private static Material cardboardMaterial, itmoMaterial;
+        private static Material cardboardMaterial, itmoMaterial, itmoTopMaterial;
 
         private Vector3 _startLocalPosition;
         private Quaternion _startLocalRotation;
@@ -116,14 +116,25 @@ namespace Pvz.Runtime
             if (cardboardMaterial == null)
                 cardboardMaterial = BoxMaterial("ITMO/Cardboard");
             if (itmoMaterial == null)
+            {
                 itmoMaterial = BoxMaterial("ITMO/Label");
+                itmoMaterial.SetTextureScale(BaseMap, new Vector2(-1f, 1f));
+                itmoMaterial.SetTextureOffset(BaseMap, new Vector2(1f, 0f));
+            }
+            if (itmoTopMaterial == null)
+            {
+                itmoTopMaterial = BoxMaterial("ITMO/Label");
+                itmoTopMaterial.SetTextureScale(BaseMap, new Vector2(-1f, -1f));
+                itmoTopMaterial.SetTextureOffset(BaseMap, Vector2.one);
+            }
 
             var visual = Instantiate(model, transform);
             visual.name = "ITMO_Visual";
             visual.transform.localPosition = Vector3.zero;
             visual.transform.localRotation = Quaternion.identity;
             foreach (var renderer in visual.GetComponentsInChildren<MeshRenderer>())
-                renderer.sharedMaterial = renderer.name.Contains("ITMO") ? itmoMaterial : cardboardMaterial;
+                renderer.sharedMaterial = renderer.name == "ITMO_Front" ? itmoMaterial
+                    : renderer.name == "ITMO_Top" ? itmoTopMaterial : cardboardMaterial;
         }
 
         private static Material BoxMaterial(string texturePath)
@@ -131,6 +142,7 @@ namespace Pvz.Runtime
             var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
             material.SetTexture(BaseMap, Resources.Load<Texture2D>(texturePath));
             material.SetColor("_BaseColor", Color.white);
+            if (texturePath == "ITMO/Label") material.SetFloat("_Cull", 0f);
             return material;
         }
 
@@ -204,7 +216,23 @@ namespace Pvz.Runtime
             var collider = GetComponent<BoxCollider>();
             if (collider != null) collider.size = size;
             var visual = transform.Find("ITMO_Visual");
-            if (visual != null) visual.localScale = new Vector3(size.x / 0.34f, size.y / 0.26f, size.z / 0.34f);
+            if (visual != null)
+            {
+                var scale = new Vector3(size.x / 0.34f, size.y / 0.26f, size.z / 0.34f);
+                visual.localScale = scale;
+                foreach (var renderer in visual.GetComponentsInChildren<MeshRenderer>())
+                {
+                    if (renderer.name != "ITMO_Front" && renderer.name != "ITMO_Top") continue;
+                    var mark = renderer.transform;
+                    var centre = renderer.GetComponent<MeshFilter>().sharedMesh.bounds.center;
+                    var target = renderer.name == "ITMO_Front"
+                        ? new Vector3(0f, centre.y, -size.z / 2f - 0.0065f)
+                        : new Vector3(0f, size.y / 2f + size.y * 0.04f + 0.002f, 0f);
+                    mark.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z);
+                    mark.localPosition = new Vector3((target.x - centre.x) / scale.x,
+                        (target.y - centre.y) / scale.y, (target.z - centre.z) / scale.z);
+                }
+            }
             if (body != null) body.mass = 1.2f * size.x * size.y * size.z / (0.34f * 0.26f * 0.34f);
 
             var label = Mathf.Min(0.072f, size.y * 0.7f);

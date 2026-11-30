@@ -18,7 +18,7 @@ namespace Pvz.Editor
 
         private readonly TMP_FontAsset _font;
 
-        private Material _itmoCardboard, _itmoLabel, _hatLeather, _hatBand, _hatBuckle, _counterBody, _counterTop,
+        private Material _itmoCardboard, _itmoLabel, _itmoTopLabel, _hatLeather, _hatBand, _hatBuckle, _counterBody, _counterTop,
             _accent, _boardBack, _zone, _scannerBody, _scannerAccent, _screen, _beam, _skin, _shirt, _eyes, _bubble, _button;
 
         public PvzPrefabBuilder(TMP_FontAsset font)
@@ -33,8 +33,17 @@ namespace Pvz.Editor
             _itmoLabel = Lit("ITMO_Label", Color.white);
             _itmoCardboard.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Resources/ITMO/Cardboard.png"));
             _itmoLabel.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Resources/ITMO/Label.png"));
+            _itmoLabel.SetTextureScale("_BaseMap", new Vector2(-1f, 1f));
+            _itmoLabel.SetTextureOffset("_BaseMap", new Vector2(1f, 0f));
+            _itmoLabel.SetFloat("_Cull", 0f);
             EditorUtility.SetDirty(_itmoCardboard);
             EditorUtility.SetDirty(_itmoLabel);
+            _itmoTopLabel = Lit("ITMO_LabelTop", Color.white);
+            _itmoTopLabel.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Resources/ITMO/Label.png"));
+            _itmoTopLabel.SetTextureScale("_BaseMap", new Vector2(-1f, -1f));
+            _itmoTopLabel.SetTextureOffset("_BaseMap", Vector2.one);
+            _itmoTopLabel.SetFloat("_Cull", 0f);
+            EditorUtility.SetDirty(_itmoTopLabel);
             _hatLeather = Lit("CowboyLeather", Color.white);
             _hatLeather.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>($"{Root}/Resources/Hats/Hat_0.png"));
             EditorUtility.SetDirty(_hatLeather);
@@ -81,7 +90,8 @@ namespace Pvz.Editor
             visual.transform.localPosition = Vector3.zero;
             visual.transform.localRotation = Quaternion.identity;
             foreach (var renderer in visual.GetComponentsInChildren<MeshRenderer>())
-                renderer.sharedMaterial = renderer.name.Contains("ITMO") ? _itmoLabel : _itmoCardboard;
+                renderer.sharedMaterial = renderer.name == "ITMO_Front" ? _itmoLabel
+                    : renderer.name == "ITMO_Top" ? _itmoTopLabel : _itmoCardboard;
 
             var label = 0.15f;
             var hx = BoxSize.x / 2f + 0.002f;
@@ -195,6 +205,47 @@ namespace Pvz.Editor
             scanner.Configure(muzzle, beam, screenText);
             scanner.ConfigureScreenBack(screenBack.GetComponent<Renderer>());
             return SavePrefab(root, "HandScanner");
+        }
+
+        public string Pistol()
+        {
+            var root = new GameObject("SecretPistol");
+            var body = root.AddComponent<Rigidbody>();
+            body.mass = 0.5f;
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+            var collider = root.AddComponent<BoxCollider>();
+            collider.center = new Vector3(0f, -0.01f, 0f);
+            collider.size = new Vector3(0.07f, 0.17f, 0.23f);
+
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>($"{Root}/Resources/Secret/SecretPistol.fbx");
+            if (model == null) throw new System.IO.FileNotFoundException("The secret pistol model is missing.");
+            var visual = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform);
+            visual.name = "PistolModel";
+            var metal = Lit("PistolMetal", new Color(0.12f, 0.15f, 0.18f), 0.3f);
+            var grip = Lit("PistolGrip", new Color(0.25f, 0.15f, 0.10f), 0.5f);
+            var accent = Lit("PistolAccent", new Color(0.49f, 0.53f, 0.55f), 0.2f);
+            foreach (var renderer in visual.GetComponentsInChildren<MeshRenderer>())
+                renderer.sharedMaterial = renderer.name.Contains("Grip") || renderer.name.Contains("Magazine") ? grip
+                    : renderer.name.Contains("Trigger") || renderer.name.Contains("Sight") || renderer.name.Contains("Muzzle") ? accent : metal;
+
+            var muzzle = new GameObject("Muzzle").transform;
+            muzzle.SetParent(root.transform, false);
+            muzzle.localPosition = new Vector3(0f, 0.05f, 0.12f);
+            var attach = new GameObject("Attach").transform;
+            attach.SetParent(root.transform, false);
+            attach.localPosition = new Vector3(0f, -0.055f, -0.055f);
+            var grab = root.AddComponent<XRGrabInteractable>();
+            grab.attachTransform = attach;
+            grab.useDynamicAttach = false;
+            grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
+            grab.throwOnDetach = false;
+            grab.farAttachMode = UnityEngine.XR.Interaction.Toolkit.Attachment.InteractableFarAttachMode.Near;
+            var audio = root.AddComponent<AudioSource>();
+            audio.playOnAwake = false;
+            audio.spatialBlend = 1f;
+            root.AddComponent<SecretPistol>().Configure(muzzle, null);
+            return SavePrefab(root, "SecretPistol");
         }
 
         /// <summary>Confetti that bursts up from the handover zone and falls back (emitted on demand, never looping).</summary>
@@ -331,6 +382,11 @@ namespace Pvz.Editor
             var root = new GameObject("Customer");
             var body = new GameObject("Body").transform;
             body.SetParent(root.transform, false);
+            var hitBox = body.gameObject.AddComponent<CapsuleCollider>();
+            hitBox.center = new Vector3(0f, 1.0f, 0f);
+            hitBox.height = 1.5f;
+            hitBox.radius = 0.25f;
+            hitBox.isTrigger = true; // shot target without pushing boxes or blocking the scanner's solid-only ray
 
             var torso = Primitive(PrimitiveType.Capsule, "Torso", body, new Vector3(0, 1.0f, 0), new Vector3(0.42f, 0.5f, 0.3f), _shirt);
             Primitive(PrimitiveType.Capsule, "Legs", body, new Vector3(0, 0.42f, 0), new Vector3(0.32f, 0.42f, 0.24f), _counterBody);
@@ -362,7 +418,7 @@ namespace Pvz.Editor
             if (hatModel == null) throw new System.IO.FileNotFoundException("The cowboy hat model is missing.");
             var hat = (GameObject)PrefabUtility.InstantiatePrefab(hatModel, body);
             hat.name = "CowboyHat";
-            hat.transform.localPosition = new Vector3(0, 1.65f, 0);
+            hat.transform.localPosition = new Vector3(0, 1.72f, 0);
             hat.transform.localRotation = Quaternion.identity;
             foreach (var renderer in hat.GetComponentsInChildren<MeshRenderer>())
                 renderer.sharedMaterial = renderer.name.Contains("Band") ? _hatBand
@@ -457,15 +513,15 @@ namespace Pvz.Editor
             var bagSide = Lit("BagSide", new Color(0.02f, 0.48f, 0.75f), 0.5f);
             var print = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TexturesDir}/ITMO_Bag.png");
             if (print == null) throw new System.IO.FileNotFoundException("The ITMO bag texture is missing.");
-            var backPrint = Unlit("BagPrint", Color.white, print);
-            var frontPrint = Unlit("BagPrintFront", Color.white, print);
-            frontPrint.SetTextureScale("_BaseMap", new Vector2(-1f, 1f));
-            frontPrint.SetTextureOffset("_BaseMap", new Vector2(1f, 0f));
+            var bagPrint = Unlit("BagPrint", Color.white, print);
+            bagPrint.SetFloat("_Cull", 0f);
+            bagPrint.SetTextureScale("_BaseMap", new Vector2(-1f, 1f));
+            bagPrint.SetTextureOffset("_BaseMap", new Vector2(1f, 0f));
             Primitive(PrimitiveType.Cube, "Body", root.transform, Vector3.zero, size, bagSide);
             Primitive(PrimitiveType.Quad, "PrintFront", root.transform, new Vector3(0f, 0f, -size.z / 2f - 0.001f),
-                new Vector3(size.x, size.y, 1f), frontPrint, localRot: Quaternion.Euler(0f, 180f, 0f));
+                new Vector3(size.x, size.y, 1f), bagPrint, localRot: Quaternion.Euler(0f, 180f, 0f));
             Primitive(PrimitiveType.Quad, "PrintBack", root.transform, new Vector3(0f, 0f, size.z / 2f + 0.001f),
-                new Vector3(size.x, size.y, 1f), backPrint);
+                new Vector3(size.x, size.y, 1f), bagPrint);
             Primitive(PrimitiveType.Cube, "HandleL", root.transform, new Vector3(-0.06f, size.y / 2f + 0.03f, 0f), new Vector3(0.015f, 0.06f, 0.015f), bagMat);
             Primitive(PrimitiveType.Cube, "HandleR", root.transform, new Vector3(0.06f, size.y / 2f + 0.03f, 0f), new Vector3(0.015f, 0.06f, 0.015f), bagMat);
             Primitive(PrimitiveType.Cube, "HandleTop", root.transform, new Vector3(0f, size.y / 2f + 0.06f, 0f), new Vector3(0.135f, 0.015f, 0.015f), bagMat);

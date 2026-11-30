@@ -43,6 +43,7 @@ namespace Pvz.Runtime
         private MeshRenderer[] faceRenderers;
 
         public bool IsWalking { get; private set; }
+        public bool IsDead { get; private set; }
         public Transform CarryAnchor => carryAnchor;
         public string LastLine => speech != null ? speech.Text : string.Empty;
 
@@ -64,7 +65,7 @@ namespace Pvz.Runtime
                 hat = Instantiate(model, body).transform;
                 hat.name = "CowboyHat";
             }
-            hat.localPosition = new Vector3(0, 1.65f, 0);
+            hat.localPosition = new Vector3(0, 1.72f, 0);
             hat.localRotation = Quaternion.identity;
             hatRenderers = hat.GetComponentsInChildren<MeshRenderer>();
             if (hatBand == null) hatBand = HatMaterial(new Color(0.095f, 0.055f, 0.035f));
@@ -251,7 +252,7 @@ namespace Pvz.Runtime
         /// <summary>Starts walking to a place (cancels the previous walk). Poll <see cref="IsWalking"/>.</summary>
         public void GoTo(Vector3 target, Quaternion finalRotation, float speed)
         {
-            if (_leaving) return; // a leaving customer is no longer part of the line
+            if (_leaving || IsDead) return; // a leaving customer is no longer part of the line
             if (_walk != null) StopCoroutine(_walk);
             _walk = StartCoroutine(WalkTo(target, finalRotation, speed));
         }
@@ -259,6 +260,7 @@ namespace Pvz.Runtime
         /// <summary>Walks away and disappears together with everything they carry.</summary>
         public void LeaveAndVanish(Vector3 exit, float speed)
         {
+            if (IsDead) return;
             if (_walk != null) StopCoroutine(_walk);
             _leaving = true;
             StopTalking();
@@ -267,6 +269,67 @@ namespace Pvz.Runtime
         }
 
         private bool _leaving;
+
+        public void Die(Vector3 hitPoint)
+        {
+            if (IsDead) return;
+            IsDead = true;
+            if (_walk != null) StopCoroutine(_walk);
+            IsWalking = false;
+            StopTalking();
+            if (phone != null) phone.Hide();
+            foreach (var collider in GetComponentsInChildren<Collider>()) collider.enabled = false;
+            StartCoroutine(Fall());
+            BloodBurst(hitPoint);
+        }
+
+        private IEnumerator Fall()
+        {
+            if (body == null) yield break;
+            var from = body.localRotation;
+            for (var t = 0f; t < 0.45f; t += Time.deltaTime)
+            {
+                body.localRotation = Quaternion.Slerp(from, Quaternion.Euler(0f, 0f, 80f), t / 0.45f);
+                yield return null;
+            }
+            body.localRotation = Quaternion.Euler(0f, 0f, 80f);
+        }
+
+        private static Material bloodMaterial;
+
+        private static void BloodBurst(Vector3 point)
+        {
+            var effect = new GameObject("Blood Burst");
+            effect.transform.position = point;
+            var particles = effect.AddComponent<ParticleSystem>();
+            particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var main = particles.main;
+            main.duration = 0.25f;
+            main.loop = false;
+            main.startLifetime = 0.9f;
+            main.startSpeed = 1.4f;
+            main.startSize = 0.018f;
+            main.startColor = new Color(0.52f, 0.015f, 0.025f);
+            main.gravityModifier = 1f;
+            main.stopAction = ParticleSystemStopAction.Destroy;
+            var emission = particles.emission;
+            emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 18) });
+            var shape = particles.shape;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = 0.012f;
+            var collision = particles.collision;
+            collision.enabled = true;
+            collision.type = ParticleSystemCollisionType.World;
+            collision.dampen = 0.4f;
+            if (bloodMaterial == null)
+            {
+                bloodMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+                bloodMaterial.SetColor("_BaseColor", new Color(0.52f, 0.015f, 0.025f));
+            }
+            effect.GetComponent<ParticleSystemRenderer>().sharedMaterial = bloodMaterial;
+            particles.Play();
+        }
 
         private IEnumerator Leave(Vector3 exit, float speed)
         {

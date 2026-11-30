@@ -119,6 +119,72 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &3493552
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1190344498}
+    m_Modifications:
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.115
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6246150742070316490, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: director
+      value:
+      objectReference: {fileID: 805183386}
+    - target: {fileID: 7625555815537784786, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+      propertyPath: m_Name
+      value: SecretPistol
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+--- !u!4 &3493553 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1141317956418305844, guid: 2819369bedbcf43a694a0b3bf259ef9b, type: 3}
+  m_PrefabInstance: {fileID: 3493552}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &12295591
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,7 +302,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -434,7 +500,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -617,7 +683,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5f8c3b818e4ae2c4ab6fe0c17313eecd, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PvzComputer
   counterMover: {fileID: 483195936}
   hatchMover: {fileID: 1905521187}
@@ -681,7 +747,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1038,7 +1104,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1580,7 +1646,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -2207,7 +2273,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1db7b13031bfa574bbca55fbd635762a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ReturnsBin
   counterMover: {fileID: 483195936}
 --- !u!65 &379861208
@@ -2277,7 +2343,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 3
@@ -2291,7 +2357,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -2306,7 +2372,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -3158,7 +3224,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8cb2fe66cc3d27b4aa4f084188f795e5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.RoomMesh
   meshes: {fileID: 479728313}
   waitSeconds: 8
@@ -3172,7 +3238,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 968053edfd89749c48f4ea5d444abf64, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARMeshManager
   m_MeshPrefab: {fileID: 6800395503025725551, guid: 1b5c77616ff06694a907ce9036ee986f, type: 3}
   m_Density: 0.5
@@ -3231,7 +3297,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3391,7 +3457,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3574,7 +3640,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 879cd73eeffec854b8fc8b2ce79021d5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PlacementMover
   keeper: {fileID: 483195937}
   handle: {fileID: 1629719069}
@@ -3591,7 +3657,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f45a86c2eb0b7b24b88f2124e707adba, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PlacementKeeper
   rig: {fileID: 1190344498}
   storeKey: pvz.counterPlacement
@@ -3751,7 +3817,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3859a92a05d4f5d418cb6ca605290e74, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARSession
   m_AttemptUpdate: 1
   m_MatchFrameRate: 1
@@ -3799,7 +3865,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a02dbe06ff432949bdf13b27073c34b, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.MrSessionSetup
   xrCamera: {fileID: 1616569625}
   editorMockRoom: {fileID: 1384517605}
@@ -3818,7 +3884,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 630df73a5975b12499afb8735d323e7c, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ScenePermissionGate
   planes: {fileID: 1616569628}
   meshes: {fileID: 479728313}
@@ -3995,7 +4061,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4396,7 +4462,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4574,7 +4640,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -5129,7 +5195,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5399,7 +5465,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e45f4017f7af8df48a8bd3859f65ab13, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.CareerKeeper
   catalog: {fileID: 11400000, guid: 509a7cdf63ced0941b4c795f7565b9e1, type: 2}
   skin: {fileID: 1425706061}
@@ -5779,7 +5845,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfcde75aeb8289d41a5cf6b0cc6291ba, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ShiftDirector
   settings: {fileID: 11400000, guid: 9822b8081536ae94ba92200a730c0d13, type: 2}
   scanner: {fileID: 2033045189}
@@ -5953,7 +6019,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6263,7 +6329,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510b61f5cd1fdd4c8ac29c239754683, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.RestartButton
   armDelaySeconds: 1
 --- !u!114 &852352764
@@ -6276,7 +6342,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -6291,7 +6357,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -6416,7 +6482,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 8
@@ -6430,7 +6496,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -6445,7 +6511,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -6864,7 +6930,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 5
@@ -6878,7 +6944,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -6893,7 +6959,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -6983,7 +7049,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7470,7 +7536,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7919,7 +7985,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d3f820b3d311b674980ca5af875c5ac9, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.RecenterButton
   session: {fileID: 540313659}
   placement: {fileID: 483195937}
@@ -7934,7 +8000,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -7949,7 +8015,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -8057,7 +8123,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 0
@@ -8071,7 +8137,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -8086,7 +8152,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -8557,7 +8623,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8735,7 +8801,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 4
@@ -8749,7 +8815,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -8764,7 +8830,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -8862,6 +8928,7 @@ Transform:
   - {fileID: 2040269718}
   - {fileID: 1127761397}
   - {fileID: 379861206}
+  - {fileID: 3493553}
   m_Father: {fileID: 1980562907}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1193304849
@@ -9012,7 +9079,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 879cd73eeffec854b8fc8b2ce79021d5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PlacementMover
   keeper: {fileID: 1193333538}
   handle: {fileID: 289461183}
@@ -9029,7 +9096,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f45a86c2eb0b7b24b88f2124e707adba, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PlacementKeeper
   rig: {fileID: 1193333536}
   storeKey: pvz.rackPlacement
@@ -9536,7 +9603,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 7
@@ -9550,7 +9617,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -9565,7 +9632,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -9673,7 +9740,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 6
@@ -9687,7 +9754,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -9702,7 +9769,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -9810,7 +9877,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 1
@@ -9824,7 +9891,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -9839,7 +9906,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -10110,7 +10177,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 9
@@ -10124,7 +10191,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -10139,7 +10206,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -10211,7 +10278,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: computer
-      value: 
+      value:
       objectReference: {fileID: 100971430}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: rackRenderers.Array.size
@@ -10219,43 +10286,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[0]'
-      value: 
+      value:
       objectReference: {fileID: 443985875}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[1]'
-      value: 
+      value:
       objectReference: {fileID: 2002777981}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[2]'
-      value: 
+      value:
       objectReference: {fileID: 2146734825}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[3]'
-      value: 
+      value:
       objectReference: {fileID: 464045158}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[4]'
-      value: 
+      value:
       objectReference: {fileID: 1487540525}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[5]'
-      value: 
+      value:
       objectReference: {fileID: 1636869389}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[6]'
-      value: 
+      value:
       objectReference: {fileID: 427002198}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[7]'
-      value: 
+      value:
       objectReference: {fileID: 1780118315}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[8]'
-      value: 
+      value:
       objectReference: {fileID: 668921225}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[9]'
-      value: 
+      value:
       objectReference: {fileID: 1949365589}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: computerRenderers.Array.size
@@ -10263,31 +10330,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[10]'
-      value: 
+      value:
       objectReference: {fileID: 1546930004}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'rackRenderers.Array.data[11]'
-      value: 
+      value:
       objectReference: {fileID: 1680270203}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'computerRenderers.Array.data[0]'
-      value: 
+      value:
       objectReference: {fileID: 1498398024}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'computerRenderers.Array.data[1]'
-      value: 
+      value:
       objectReference: {fileID: 163600733}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'computerRenderers.Array.data[2]'
-      value: 
+      value:
       objectReference: {fileID: 1456846345}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'computerRenderers.Array.data[3]'
-      value: 
+      value:
       objectReference: {fileID: 1967503883}
     - target: {fileID: 4352753517931395752, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: 'computerRenderers.Array.data[4]'
-      value: 
+      value:
       objectReference: {fileID: 256631434}
     - target: {fileID: 5384204111637770914, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10335,7 +10402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7327028315544553406, guid: 5bcc0f771a0ad744b8ab7e1ac9a344ea, type: 3}
       propertyPath: howToPlay
-      value: 
+      value:
       objectReference: {fileID: 1096527466}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10377,7 +10444,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 967fd95e53b0124458719c18dffada4e, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ShiftSummaryPanel
 --- !u!114 &1425706057 stripped
 MonoBehaviour:
@@ -10388,7 +10455,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7c40537ddfc71524f9b13072e7b8428e, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.CounterBoard
 --- !u!114 &1425706058 stripped
 MonoBehaviour:
@@ -10399,7 +10466,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 93e552050a415a043a64013e6b5a78a9, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.FeedbackEffects
 --- !u!114 &1425706059 stripped
 MonoBehaviour:
@@ -10410,7 +10477,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: acd18186c3b4f0240bc37c95443a027f, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.HandoverZone
 --- !u!114 &1425706060 stripped
 MonoBehaviour:
@@ -10421,7 +10488,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ec5b325355e329c4e9954b345988d451, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.FeedbackAudio
 --- !u!114 &1425706061 stripped
 MonoBehaviour:
@@ -10432,7 +10499,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 88abef8b72948bd4194d736f285abc87, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.CounterSkin
 --- !u!1 &1427949575
 GameObject:
@@ -10514,7 +10581,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -11008,7 +11075,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46c7ac0d2a5661245bb018ca26ccf308, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.DifficultyButton
   settings: {fileID: 11400000, guid: 9822b8081536ae94ba92200a730c0d13, type: 2}
 --- !u!114 &1481729219
@@ -11021,7 +11088,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -11036,7 +11103,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -11161,7 +11228,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 0
@@ -11175,7 +11242,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -11190,7 +11257,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -11677,7 +11744,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46c7ac0d2a5661245bb018ca26ccf308, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.DifficultyButton
   settings: {fileID: 11400000, guid: e59ecb200d7fb9d448f5cf8510d4181b, type: 2}
 --- !u!114 &1532283904
@@ -11690,7 +11757,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -11705,7 +11772,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -11831,7 +11898,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12214,7 +12281,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 881cc25ffbe65484ab5c00d85f32a0c4, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ThemeButton
   keeper: {fileID: 739068517}
   label: {fileID: 1002568400}
@@ -12245,7 +12312,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -12260,7 +12327,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -12720,10 +12787,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4966719baa26e4b0e8231a24d9bd491a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARCameraManager
-  m_FocusMode: 1
-  m_LightEstimationMode: 0
+  m_FocusMode: -1
+  m_LightEstimationMode: -1
   m_AutoFocus: 1
   m_ImageStabilization: 0
   m_LightEstimation: 0
@@ -12739,7 +12806,7 @@ MonoBehaviour:
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1760703bbd54c04488a8d10600262ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.ARFoundation::UnityEngine.XR.ARFoundation.ARPlaneManager
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
@@ -12793,7 +12860,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -12971,7 +13038,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad34abafad169848a38072baa96cdb2, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -13286,7 +13353,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 46c7ac0d2a5661245bb018ca26ccf308, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.DifficultyButton
   settings: {fileID: 11400000, guid: 74a7047d73f4c114d945adb7a342d911, type: 2}
 --- !u!114 &1649025318
@@ -13299,7 +13366,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -13314,7 +13381,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -14061,7 +14128,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 0
@@ -14075,7 +14142,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -14090,7 +14157,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -14320,7 +14387,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14610,7 +14677,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -14900,7 +14967,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15279,7 +15346,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15458,7 +15525,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -15636,7 +15703,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 879cd73eeffec854b8fc8b2ce79021d5, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PlacementMover
   keeper: {fileID: 1905521188}
   handle: {fileID: 654033688}
@@ -15653,7 +15720,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f45a86c2eb0b7b24b88f2124e707adba, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PlacementKeeper
   rig: {fileID: 1905521186}
   storeKey: pvz.hatchPlacement
@@ -15670,7 +15737,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fd0f843400adf144ea286dc9289b9f09, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.SupplyHatch
   boxPrefab: {fileID: 4989485222698779800, guid: 4b37bd96b6c297c4dafcb589614b5233, type: 3}
   planes: {fileID: 1616569628}
@@ -15729,7 +15796,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 147e97af58ad56b43aebfbfc0658ea97, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ComputerKey
   computer: {fileID: 100971430}
   action: 2
@@ -15743,7 +15810,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3078b6c596496b14f928720ec9cf6e2a, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.PressableButton
   repeatDelaySeconds: 0.35
   cap: {fileID: 0}
@@ -15758,7 +15825,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8a35f6cfbfba9b548aaa00d52cfe8a50, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.Interactables.XRSimpleInteractable
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
@@ -16419,7 +16486,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -16861,7 +16928,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8393c75707232349a977ad19bda6af8, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.HandScanner
 --- !u!4 &2033045190 stripped
 Transform:
@@ -16910,7 +16977,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a2bc89c73ccbd5458b7f5d8f172871d, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.BagDispenser
   bagPrefab: {fileID: 2926617556668646316, guid: f780a478b05d027449d35a1989f8f1ae, type: 3}
   takenDistance: 0.25
@@ -17424,7 +17491,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39f6cc73260bba542be6132b6b371f41, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pvz.Runtime::Pvz.Runtime.ScannerHolder
   scanner: {fileID: 2033045189}
   cradle: {fileID: 2044997178}
@@ -17483,7 +17550,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9541d86e2fd84c1d9990edf0852d74ab, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshPro
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

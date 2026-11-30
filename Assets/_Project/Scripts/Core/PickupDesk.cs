@@ -53,6 +53,14 @@ namespace Pvz.Core
             return order;
         }
 
+        /// <summary>The visitor leaves before a return is scanned.</summary>
+        public ReturnRequest AbandonReturn()
+        {
+            var request = ActiveReturn;
+            ActiveReturn = null;
+            return request;
+        }
+
         /// <summary>A returning customer is at the counter.</summary>
         public event Action<ReturnRequest> ReturnOpened;
         /// <summary>The returned box was scanned and taken back.</summary>

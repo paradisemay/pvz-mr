@@ -61,6 +61,7 @@ namespace Pvz.Editor
             var prefabs = new PvzPrefabBuilder(font);
 
             var scannerPath = prefabs.Scanner();
+            var pistolPath = prefabs.Pistol();
             var counterPath = prefabs.Counter();
             var customerPath = prefabs.Customer();
             var planePath = prefabs.ArPlane();
@@ -71,6 +72,7 @@ namespace Pvz.Editor
             AssetDatabase.Refresh();
 
             var scannerPrefab = Load<HandScanner>(scannerPath);
+            var pistolPrefab = Load<SecretPistol>(pistolPath);
             var counterPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(counterPath);
             var customerPrefab = Load<Customer>(customerPath);
             var planePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(planePath);
@@ -138,6 +140,11 @@ namespace Pvz.Editor
                 counter.GetComponentInChildren<FeedbackAudio>(true),
                 hatch,
                 CreateDifficultyButtons(pc.Menu, new[] { easy, settings, hard }, font));
+            var pistol = ((GameObject)PrefabUtility.InstantiatePrefab(pistolPrefab.gameObject, rig)).GetComponent<SecretPistol>();
+            pistol.transform.SetPositionAndRotation(CounterPosition + new Vector3(0.58f, PvzPrefabBuilder.CounterHeight + 0.075f, 0.2f),
+                Quaternion.Euler(0f, -90f, 90f));
+            pistol.Configure(pistol.transform.Find("Muzzle"), director);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(pistol);
             CreateComputerKey(pc.Menu, 4, "НАСТРОЙКИ", ComputerKey.Action.OpenSettings, pc.Computer, font, KeyGrey);
             CreateComputerKey(pc.Summary, 4, "НАСТРОЙКИ", ComputerKey.Action.OpenSettings, pc.Computer, font, KeyGrey);
             CreateComputerKey(pc.Shift, 0, "НАСТРОЙКИ", ComputerKey.Action.OpenSettings, pc.Computer, font, KeyGrey);

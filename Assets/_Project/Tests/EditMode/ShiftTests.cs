@@ -98,6 +98,23 @@ namespace Pvz.Core.Tests
         }
 
         [Test]
+        public void RemovingHitVisitors_FreesTheQueueAndCounter()
+        {
+            var shift = new Shift(TestData.MvpCatalog(), new FakeRandom(0, 0, 0)) { QueueLength = 3 };
+            Assert.IsTrue(shift.TryEnqueue(out var first));
+            Assert.IsTrue(shift.TryEnqueue(out var second));
+            Assert.IsTrue(shift.RemoveVisitor(second));
+            Assert.AreEqual(1, shift.QueuedVisits.Count);
+            Assert.AreSame(first, shift.OpenNext(0));
+            Assert.IsTrue(shift.Desk.HasCustomer);
+            Assert.IsTrue(shift.RemoveVisitor(first));
+            Assert.IsFalse(shift.Desk.HasCustomer);
+            Assert.IsEmpty(shift.QueuedVisits);
+            Assert.IsTrue(shift.HasUnreservedOrders);
+            shift.Dispose();
+        }
+
+        [Test]
         public void MaxQueueLength_RemembersTheLongestLine()
         {
             var shift = new Shift(TestData.MvpCatalog(), new SystemRandomSource(2)) { QueueLength = 3 };
